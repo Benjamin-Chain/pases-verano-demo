@@ -1,0 +1,36 @@
+# Levanta la base PostgreSQL y la API: `docker compose up --build`
+# Después corré el frontend con `cd app && npm install && npm run dev`.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: verano
+      POSTGRES_PASSWORD: verano
+      POSTGRES_DB: verano
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U verano -d verano"]
+      interval: 3s
+      retries: 10
+
+  api:
+    build: ./server
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      PGDATABASE: verano
+      PGUSER: verano
+      PGPASSWORD: verano
+      PGSSLMODE: disable
+      PORT: 3001
+    ports:
+      - "3001:3001"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

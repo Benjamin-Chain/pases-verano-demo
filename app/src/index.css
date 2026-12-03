@@ -1,0 +1,67 @@
+/* Bootstrap Icons */
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+:root {
+  /* Paleta de la demo (marca neutra) */
+  --azul-oscuro: #1d3557;
+  --azul-celeste: #3aa6b9;
+  --amarillo: #f4b942;
+  --blanco: #ffffff;
+  --gris-claro: #f5f7fa;
+  --gris-borde: #e0e4e8;
+  --rojo: #e74c3c;
+  --verde: #27ae60;
+  --naranja: #e67e22;
+  
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--azul-oscuro);
+  background-color: var(--gris-claro);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--gris-claro) 0%, #e8f4fc 100%);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Banner de la demo pública */
+.demo-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  border: 1px solid var(--azul-celeste);
+  border-radius: 10px;
+  background: #eaf6f8;
+  color: var(--azul-oscuro);
+  font-size: 0.95rem;
+}
+.demo-banner span { flex: 1 1 260px; }
+.demo-banner button {
+  border: 1px solid var(--azul-oscuro);
+  background: var(--blanco);
+  color: var(--azul-oscuro);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+.demo-banner button:hover { background: var(--azul-oscuro); color: var(--blanco); }
